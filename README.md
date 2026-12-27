@@ -62,7 +62,7 @@ No lo ejecutes con `sudo`: pedirá la contraseña cuando la necesite.
 | `super + alt + flechas` | Cambiar el tamaño |
 | `super + ctrl + flechas` | Mover una ventana flotante |
 | `super + t` / `s` / `f` | Mosaico / flotante / pantalla completa |
-| `super + shift + s` | Captura de pantalla |
+| `super + shift + i` | Captura de pantalla |
 | `super + shift + f` | Abrir Firefox |
 | `super + shift + x` | Bloquear la pantalla |
 | `super + shift + r` | Reiniciar bspwm |
