@@ -2,7 +2,9 @@
 
 Entorno de escritorio ligero con **bspwm** para **Parrot OS**: ventanas en mosaico, terminal transparente y atajos de teclado, con un instalador automático.
 
-![Dos terminales transparentes en mosaico](captura.jpg)
+![Tres terminales transparentes en mosaico](capturas/terminales.png)
+
+![Menú de programas abierto con super + d](capturas/menu.png)
 
 ## Instalación
 
