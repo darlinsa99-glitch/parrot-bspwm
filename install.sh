@@ -13,7 +13,7 @@ FUENTE_SHA256="cdd389472e10e2261520140ff1b382b4f8a226af5fd0b2735b975d31151d9c3c"
 # comando:paquete. Solo se instalan los paquetes cuyo comando no existe.
 PROGRAMAS=(
 	bspwm:bspwm sxhkd:sxhkd kitty:kitty picom:picom rofi:rofi feh:feh
-	flameshot:flameshot i3lock-fancy:i3lock-fancy
+	flameshot:flameshot i3lock-fancy:i3lock-fancy lsd:lsd
 	curl:curl xz:xz-utils fc-cache:fontconfig
 )
 
@@ -25,7 +25,11 @@ ARCHIVOS=(
 	kitty/kitty.conf
 	kitty/color.ini
 	picom/picom.conf
+	parrot-bspwm/alias.bash
 )
+
+# Linea que se anade a ~/.bashrc para cargar los alias. No hace nada si el archivo no existe.
+LINEA_ALIAS='[ ! -f ~/.config/parrot-bspwm/alias.bash ] || . ~/.config/parrot-bspwm/alias.bash # parrot-bspwm'
 
 PAQUETES=1
 FUENTE=1
@@ -133,6 +137,25 @@ copiar_configuracion() {
 	fi
 }
 
+activar_alias() {
+	local bashrc="$HOME/.bashrc"
+	grep -qxF -- "$LINEA_ALIAS" "$bashrc" 2> /dev/null && return
+	# Si la ultima linea no termina en salto, se anade antes para no juntarlas
+	if [ -s "$bashrc" ] && [ -n "$(tail -c 1 "$bashrc")" ]; then echo >> "$bashrc"; fi
+	printf '%s\n' "$LINEA_ALIAS" >> "$bashrc"
+	bien "Alias de lsd activados en ~/.bashrc"
+}
+
+desactivar_alias() {
+	local bashrc="$HOME/.bashrc" resto
+	grep -qxF -- "$LINEA_ALIAS" "$bashrc" 2> /dev/null || return 0
+	resto="$(mktemp)"
+	grep -vxF -- "$LINEA_ALIAS" "$bashrc" > "$resto" || true
+	# Se escribe dentro del archivo para conservar sus permisos y enlaces
+	cat "$resto" > "$bashrc"
+	rm -f "$resto"
+}
+
 restaurar() {
 	local r="" d f
 	# Los nombres empiezan por la fecha: el ultimo del listado es el mas reciente
@@ -149,6 +172,7 @@ restaurar() {
 	if [ -f "$r/nuevos" ]; then
 		while IFS= read -r f; do rm -f "$DESTINO/$f"; done < "$r/nuevos"
 	fi
+	[ -e "$DESTINO/parrot-bspwm/alias.bash" ] || desactivar_alias
 	mkdir -p "$RESPALDOS/../restaurados"
 	mv "$r" "$RESPALDOS/../restaurados/"
 	bien "Configuracion anterior restaurada. Los programas instalados no se quitan."
@@ -184,11 +208,13 @@ echo "Se instalara el entorno bspwm para el usuario $(id -un):"
 [ "$PAQUETES" -eq 0 ] || echo "  - programas que falten, con apt (pedira tu contrasena de sudo)"
 [ "$FUENTE" -eq 0 ] || echo "  - la fuente Hack Nerd Font, si no la tienes"
 echo "  - configuraciones en $DESTINO (con respaldo de las que ya tengas)"
+echo "  - una linea en ~/.bashrc para que ls muestre iconos con lsd"
 confirmar "Continuar?"
 
 if [ "$PAQUETES" -eq 1 ]; then instalar_paquetes; fi
 if [ "$FUENTE" -eq 1 ]; then instalar_fuente; fi
 copiar_configuracion
+activar_alias
 
 echo
 bien "Listo. Cierra la sesion y elige \"bspwm\" en la pantalla de inicio."

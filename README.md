@@ -22,6 +22,7 @@ El instalador:
 2. Descarga la fuente Hack Nerd Font y comprueba su suma SHA-256.
 3. Guarda un respaldo de los archivos que va a reemplazar.
 4. Copia las configuraciones en `~/.config`.
+5. Añade una línea al final de `~/.bashrc` para que `ls` muestre iconos. El resto del archivo no cambia.
 
 No lo ejecutes con `sudo`: pedirá la contraseña cuando la necesite.
 
@@ -45,6 +46,7 @@ No lo ejecutes con `sudo`: pedirá la contraseña cuando la necesite.
 | flameshot | Capturas de pantalla |
 | i3lock-fancy | Bloqueo de pantalla |
 | ImageMagick | Imagen del bloqueo de pantalla |
+| lsd | `ls` con iconos |
 
 ## Atajos principales
 
@@ -75,6 +77,7 @@ La lista completa está en [`config/sxhkd/sxhkdrc`](config/sxhkd/sxhkdrc).
 - **Fondo:** reemplaza `~/.config/bspwm/fondo.jpg` y pulsa `super + shift + r`.
 - **Transparencia:** cambia `background_opacity` en `~/.config/kitty/kitty.conf` (`0` transparente, `1` opaco) y abre otra terminal.
 - **Colores de la terminal:** `~/.config/kitty/color.ini`.
+- **`ls` con iconos:** los alias están en `~/.config/parrot-bspwm/alias.bash`. Para usar el `ls` original, escribe `\ls`; para quitarlos, borra ese archivo y abre otra terminal.
 
 ## Problemas frecuentes
 
