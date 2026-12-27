@@ -62,6 +62,16 @@ instalar_paquetes() {
 	for par in "${PROGRAMAS[@]}"; do
 		command -v "${par%%:*}" > /dev/null || faltan+=("${par#*:}")
 	done
+	# i3lock-fancy no funciona con el "convert" de GraphicsMagick ni sin la fuente del texto
+	if [[ "$(convert -version 2> /dev/null || true)" != *"Version: ImageMagick"* ]]; then
+		faltan+=(imagemagick)
+		if dpkg -s graphicsmagick-imagemagick-compat > /dev/null 2>&1; then
+			aviso "ImageMagick reemplazara a graphicsmagick-imagemagick-compat. GraphicsMagick no se quita."
+		fi
+	fi
+	if [[ "$(fc-list : family 2> /dev/null || true)" != *"DejaVu Sans"* ]]; then
+		faltan+=(fonts-dejavu-core)
+	fi
 	if [ "${#faltan[@]}" -eq 0 ]; then
 		bien "Todos los programas ya estan instalados"
 		return

@@ -44,6 +44,7 @@ No lo ejecutes con `sudo`: pedirá la contraseña cuando la necesite.
 | feh | Fondo de pantalla |
 | flameshot | Capturas de pantalla |
 | i3lock-fancy | Bloqueo de pantalla |
+| ImageMagick | Imagen del bloqueo de pantalla |
 
 ## Atajos principales
 
@@ -79,6 +80,7 @@ La lista completa está en [`config/sxhkd/sxhkdrc`](config/sxhkd/sxhkdrc).
 
 - **La terminal no es transparente:** comprueba que picom esté corriendo con `pgrep picom`.
 - **Va lento en una máquina virtual:** activa la aceleración 3D o sube `background_opacity` a `1`.
+- **La pantalla no se bloquea:** `i3lock-fancy` necesita ImageMagick y falla con `graphicsmagick-imagemagick-compat`. El instalador lo reemplaza; si usaste `--sin-paquetes`, ejecuta `sudo apt install imagemagick`.
 
 ## Licencia
 

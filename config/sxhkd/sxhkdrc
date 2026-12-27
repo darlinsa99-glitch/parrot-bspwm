@@ -124,7 +124,7 @@ super + shift + f
 
 # i3lock-fancy
 super + shift + x 
-    /usr/bin/i3lock-fancy
+    /usr/bin/i3lock-fancy -f DejaVu-Sans
 
 # Open Flameshot (captura de pantalla)
 super + shift + s
